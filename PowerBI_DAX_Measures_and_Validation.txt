@@ -1,0 +1,46 @@
+EMPLOYEE TRANSPORTATION ANALYTICS — POWER BI DAX MEASURES
+Assumed Power BI table name: raw
+Source: PowerBI_Transport_Raw_Data.csv
+
+Total Vehicle Records =
+COUNTROWS(raw)
+
+Total Employee Assignments =
+SUM(raw[Employees])
+
+Total Capacity =
+SUM(raw[Capacity])
+
+Total Vehicle Cost =
+SUM(raw[Vehicle Cost INR])
+
+Total Routes =
+DISTINCTCOUNT(raw[Route No])
+
+Overall Utilization % =
+DIVIDE([Total Employee Assignments], [Total Capacity], 0)
+
+Cost per Employee Assignment =
+DIVIDE([Total Vehicle Cost], [Total Employee Assignments], 0)
+
+Validation targets:
+Vehicle records: 60
+Employee assignments: 1,132
+Total capacity: 1,876
+Total vehicle cost: INR 143,325
+Distinct routes: 8
+Overall utilization: 60.3%
+
+Shift validation:
+A: 292 employees | INR 30,804 | 76.8%
+B: 111 employees | INR 11,637 | 57.2%
+C: 230 employees | INR 41,421 | 49.6%
+GDS: 213 employees | INR 24,521 | 52.2%
+GNS: 286 employees | INR 34,942 | 66.5%
+
+Recommended visuals:
+- KPI cards: Employee Assignments, Vehicle Cost, Routes, Overall Utilization.
+- Charts: Vehicle Cost by Route; Employee Assignments by Route; Route Utilization; Cost per Employee Assignment.
+- Slicer: Shift.
+
+The source workbook explicitly identifies the records as fictional training data. Preserve this disclosure in public portfolio materials.
